@@ -1,9 +1,31 @@
 # Restaurant ERP
 
-Full-stack restaurant ERP rebuilt from a static frontend into:
+A production-oriented restaurant ERP with separate frontend and backend applications.
 
-- `frontend/`: React + Vite + Tailwind CSS
-- `backend/`: Node.js + Express + MySQL + JWT + Socket.io
+## Project layout
+
+```
+.
+|-- frontend/                # React + Vite client application
+|   |-- public/              # Static assets
+|   `-- src/
+|       |-- components/      # Reusable UI
+|       |-- context/         # Shared React state
+|       |-- hooks/           # Reusable client logic
+|       |-- pages/           # Route-level screens
+|       |-- services/        # API and socket clients
+|       `-- utils/           # Pure helper functions
+|-- backend/                 # Express API application
+|   `-- src/
+|       |-- config/          # Runtime and database configuration
+|       |-- constants/       # Shared catalogue data
+|       |-- controllers/     # Request handlers
+|       |-- middleware/      # Authentication and error handling
+|       |-- routes/          # HTTP endpoint definitions
+|       `-- services/        # Database and domain services
+|-- package.json             # Root workspace commands
+`-- README.md
+```
 - Auth: JWT + bcryptjs
 - State: React Context API
 - APIs: REST with role-based access
@@ -28,7 +50,7 @@ Seeded automatically on first backend start:
 
 ## Setup
 
-1. Copy [backend/.env.example](/f:/CP/CP/backend/.env.example) to `backend/.env`
+1. Copy `backend/.env.example` to `backend/.env`. To override the frontend API URL, copy `frontend/.env.example` to `frontend/.env`.
 2. Make sure MySQL is running locally and the configured user can create/use the `restaurant` database
 3. Install dependencies:
 
@@ -36,7 +58,7 @@ Seeded automatically on first backend start:
 npm install
 ```
 
-4. Start frontend and backend together:
+4. Start the frontend and backend together:
 
 ```bash
 npm run dev
@@ -57,6 +79,6 @@ npm run dev
 
 - Frontend dev server: `http://localhost:5173`
 - Backend API server: `http://localhost:4000`
-- Socket.io is initialized on the backend and used by the dashboard for live refresh events.
+- Socket.io is initialized in the backend and used by the dashboard for live refresh events.
 - The backend auto-creates the MySQL schema on startup.
-- Backend configuration is now read from `backend/.env` first.
+- Backend configuration is read from `backend/.env` first.
